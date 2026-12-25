@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>هوش‌یار سازمانی ۳D | تجربه تعاملی سه‌بعدی (نسخه ۲ آزمایشی)</title>
+    <meta
+      name="description"
+      content="تجربه تعاملی سه‌بعدی WebGL هوش‌یار سازمانی (مصطفی امیری): اتوماسیون کسب‌وکار، ربات و پنل مدیریتی تلگرام از ۱۸ میلیون تومان، ربات صوتی سه‌بعدی و استودیو محتوا."
+    />
+    <meta name="theme-color" content="#aebac7" />
+    <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
+    <link rel="preload" href="./assets/fonts/Aviny.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="./assets/fonts/Estedad-FD-VF.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="stylesheet" href="./assets/styles.css" />
+  </head>
+  <body>
+    <!-- Fullscreen Real-Time 3D WebGL Canvas -->
+    <canvas id="webgl-canvas" class="webgl-canvas" aria-label="Interactive 3D HooshYar World"></canvas>
+    <div class="atmosphere-grain" aria-hidden="true"></div>
+
+    <!-- Minimal Architectural HUD Header -->
+    <header class="hud-header" id="hud-header">
+      <div class="hud-brand">
+        <span class="hud-mark" aria-hidden="true"></span>
+        <div class="hud-brand-text">
+          <strong data-i18n="brand">هوش‌یار سازمانی</strong>
+          <span class="hud-mono">V2.0 // 3D WEBGL PREVIEW</span>
+        </div>
+      </div>
+
+      <nav class="hud-chapters" aria-label="3D Chapters">
+        <button type="button" class="hud-chapter-btn is-active" data-scroll-target="0">
+          <span class="hud-mono">01</span>
+          <span data-i18n="chapters.sanctuary">ورودی</span>
+        </button>
+        <button type="button" class="hud-chapter-btn" data-scroll-target="0.34">
+          <span class="hud-mono">02</span>
+          <span data-i18n="chapters.monoliths">خدمات ۳D</span>
+        </button>
+        <button type="button" class="hud-chapter-btn" data-scroll-target="0.72">
+          <span class="hud-mono">03</span>
+          <span data-i18n="chapters.portal">ارتباط زنده</span>
+        </button>
+      </nav>
+
+      <div class="hud-controls">
+        <button type="button" class="hud-pill" id="sound-toggle" aria-pressed="false">
+          <span class="sound-bars" aria-hidden="true"><i></i><i></i><i></i></span>
+          <span id="sound-label" data-i18n="sound.off">صدا: خاموش</span>
+        </button>
+        <button type="button" class="hud-pill hud-mono" id="lang-toggle">EN</button>
+        <button type="button" class="hud-cta" id="open-consult-btn" data-i18n="cta.book">مشاوره رایگان</button>
+      </div>
+    </header>
+
+    <!-- Fixed Corner Telemetry HUD (Igloo Inc inspired) -->
+    <aside class="hud-telemetry" aria-hidden="true">
+      <div class="telemetry-row">
+        <span class="hud-mono">DEPTH</span>
+        <strong class="hud-mono" id="hud-depth">000M</strong>
+      </div>
+      <div class="telemetry-track">
+        <span class="telemetry-fill" id="hud-progress-fill"></span>
+      </div>
+      <div class="telemetry-row telemetry-coords">
+        <span class="hud-mono" id="hud-coords">X: 00.0 / Y: 00.0</span>
+        <span class="hud-mono" id="hud-act-code">ACT // 01</span>
+      </div>
+    </aside>
+
+    <!-- Scroll-Driven Narrative Track (Drives 3D Camera Spline) -->
+    <main class="scroll-track" id="scroll-track">
+      <!-- ACT 01: Crystalline Sanctuary Hero -->
+      <section class="story-section section-hero" data-act="1">
+        <div class="story-container">
+          <p class="hud-kicker hud-mono" data-i18n="hero.kicker">HOOSHYAR AI // MOSTAFA AMIRI</p>
+          <h1 class="hero-title" data-i18n="hero.title">
+            آینده‌ی خودکارِ کسب‌وکارت را در فضای سه‌بعدی لمس کن
+          </h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            اتوماسیون هوشمند، ربات پاسخ‌گوی ۲۴ ساعته صوتی و پنل مدیریتی تلگرام (شروع از ۱۸ میلیون تومان) — طراحی‌شده برای کاهش هزینه‌ها و رشد سریع فروش.
+          </p>
+          <div class="hero-actions">
+            <button type="button" class="btn-solid" id="hero-explore-btn" data-i18n="hero.exploreBtn">
+              شروع سفر سه‌بعدی ↓
+            </button>
+            <a
+              href="https://musioamiri123.github.io/hooshyar-b2b-landing/live-demo.html"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="btn-glass"
+              data-i18n="hero.voiceBtn"
+            >
+              🎙️ گفت‌وگوی زنده با هوش‌آوا
+            </a>
+          </div>
+        </div>
+        <div class="scroll-hint hud-mono" data-i18n="hero.scrollHint">SCROLL TO DESCEND // اسکرول کنید</div>
+      </section>
+
+      <!-- ACT 02: Floating 3D Service Monoliths -->
+      <section class="story-section section-monoliths" data-act="2">
+        <div class="story-container monoliths-overlay">
+          <div class="monoliths-header">
+            <p class="hud-kicker hud-mono">SECTOR 02 // INTERACTIVE 3D CUBES</p>
+            <h2 data-i18n="monoliths.title">روی هر مکعب کریستالی کلیک کن تا جزئیاتش باز بشه</h2>
+            <p data-i18n="monoliths.subtitle">
+              با حرکت ماوس یا لمس صفحه، مکعب‌های سه‌بعدی زنده واکنش نشون می‌دن؛ یا از لیست زیر مستقیم سرویس مورد نظرت رو انتخاب کن.
+            </p>
+          </div>
+
+          <div class="monolith-selector" id="monolith-selector" role="tablist"></div>
+        </div>
+      </section>
+
+      <!-- ACT 03: Particle Nebula & Direct Action Portal -->
+      <section class="story-section section-portal" data-act="3">
+        <div class="story-container">
+          <div class="portal-card">
+            <p class="hud-kicker hud-mono">SECTOR 03 // NEURAL CORE & DIRECT ACCESS</p>
+            <h2 data-i18n="portal.title">آماده‌ای سیستم هوشمند کسب‌وکارت رو بسازیم؟</h2>
+            <p class="portal-desc" data-i18n="portal.desc">
+              پکیج شروع سریع اتوماسیون و پنل مدیریتی تلگرام از ۱۸ میلیون تومان شروع می‌شه. برای جزئیات دقیق فرم مشاوره رایگان رو پر کن یا مستقیم با ربات هوشمند تلگرام صحبت کن.
+            </p>
+
+            <div class="portal-metrics">
+              <div class="p-metric">
+                <strong data-i18n="portal.m1Val">۱۸ میلیون</strong>
+                <span data-i18n="portal.m1Lbl">شروع اتوماسیون و پنل تلگرام</span>
+              </div>
+              <div class="p-metric">
+                <strong data-i18n="portal.m2Val">تا ۶۰٪</strong>
+                <span data-i18n="portal.m2Lbl">کاهش وقت کارهای تکراری</span>
+              </div>
+              <div class="p-metric">
+                <strong data-i18n="portal.m3Val">۲۴/۷</strong>
+                <span data-i18n="portal.m3Lbl">پاسخ‌گویی صوتی و متنی</span>
+              </div>
+            </div>
+
+            <div class="portal-actions">
+              <button type="button" class="btn-solid" id="portal-consult-btn" data-i18n="portal.formCta">
+                پر کردن فرم مشاوره رایگان
+              </button>
+              <a
+                href="https://t.me/hoshyar_helpbot"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glass"
+                data-i18n="portal.tgCta"
+              >
+                ربات تلگرام @hoshyar_helpbot ↗
+              </a>
+              <a
+                href="https://musioamiri123.github.io/hooshyar-b2b-landing/"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-glass"
+                data-i18n="portal.classicCta"
+              >
+                نسخه کلاسیک سایت ↗
+              </a>
+            </div>
+
+            <div class="portal-socials">
+              <a href="https://www.youtube.com/@mostafa.amirii" target="_blank" rel="noopener noreferrer">YouTube // @mostafa.amirii</a>
+              <a href="https://www.instagram.com/musioamiri" target="_blank" rel="noopener noreferrer">Instagram // @musioamiri</a>
+              <a href="https://musioamiri123.github.io/hooshyar-b2b-landing/live-demo.html" target="_blank" rel="noopener noreferrer">3D Voice Demo // HooshAva</a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Frosted Glass Service Inspection Drawer (Opens when clicking any 3D Monolith) -->
+    <aside class="service-drawer" id="service-drawer" hidden aria-live="polite">
+      <div class="drawer-head">
+        <span class="hud-mono drawer-code" id="drawer-code">UNIT // 01</span>
+        <button type="button" class="drawer-close" id="drawer-close" aria-label="Close">✕</button>
+      </div>
+      <h3 id="drawer-title"></h3>
+      <p class="drawer-price" id="drawer-price"></p>
+      <p class="drawer-desc" id="drawer-desc"></p>
+      <ul class="drawer-points" id="drawer-points"></ul>
+      <div class="drawer-actions">
+        <button type="button" class="btn-solid" id="drawer-book-btn" data-i18n="drawer.cta">
+          درخواست مشاوره این خدمت
+        </button>
+      </div>
+    </aside>
+
+    <!-- Consultation Modal (Connected to Live Cloudflare Worker Mini-CRM) -->
+    <div class="modal-backdrop" id="consult-modal" hidden>
+      <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+        <div class="drawer-head">
+          <span class="hud-mono drawer-code">DIRECT SYNC // TELEGRAM CRM</span>
+          <button type="button" class="drawer-close" id="modal-close" aria-label="Close">✕</button>
+        </div>
+        <h3 id="modal-title" data-i18n="modal.title">رزرو گپ رایگان ۳۰ دقیقه‌ای</h3>
+        <p class="modal-sub" data-i18n="modal.sub">
+          پیام شما مستقیم به پنل مدیریت تلگرام مصطفی امیری می‌رسد و زیر ۲۴ ساعت کاری تماس می‌گیریم.
+        </p>
+
+        <form id="v2-consult-form" novalidate>
+          <div class="f-group">
+            <label for="f-name" data-i18n="modal.name">نام شما</label>
+            <input type="text" id="f-name" required placeholder="مثلاً: علی رضایی" />
+          </div>
+          <div class="f-group">
+            <label for="f-company" data-i18n="modal.company">نام کسب‌وکار یا کارخانه</label>
+            <input type="text" id="f-company" required placeholder="مثلاً: گروه تولیدی سپهر" />
+          </div>
+          <div class="f-row">
+            <div class="f-group">
+              <label for="f-size" data-i18n="modal.size">اندازه تیم</label>
+              <select id="f-size">
+                <option value="1-15">۱ تا ۱۵ نفر</option>
+                <option value="16-50" selected>۱۶ تا ۵۰ نفر</option>
+                <option value="51-150">۵۱ تا ۱۵۰ نفر</option>
+                <option value="151-500">۱۵۱ تا ۵۰۰ نفر</option>
+              </select>
+            </div>
+            <div class="f-group">
+              <label for="f-contact" data-i18n="modal.contact">شماره تماس یا ایمیل</label>
+              <input type="text" id="f-contact" dir="auto" required placeholder="09123456789" />
+            </div>
+          </div>
+          <div class="f-group">
+            <label for="f-challenge" data-i18n="modal.challenge">کدام خدمت یا چالش برایتان مهم‌تر است؟</label>
+            <textarea id="f-challenge" rows="3" required placeholder="مثلاً: ساخت اتوماسیون و پنل مدیریتی تلگرام (پکیج شروع از ۱۸ میلیون)..."></textarea>
+          </div>
+          <button type="submit" class="btn-solid btn-full" id="f-submit" data-i18n="modal.submit">
+            ارسال درخواست مشاوره رایگان
+          </button>
+          <div class="f-status" id="f-status" hidden></div>
+        </form>
+      </div>
+    </div>
+
+    <script type="module" src="./js/app.js"></script>
+  </body>
+</html>

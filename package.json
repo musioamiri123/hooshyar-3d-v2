@@ -1,0 +1,25 @@
+{
+  "dependencies": {
+    "three": "^0.188.0"
+  },
+  "name": "hooshyar-3d-v2",
+  "version": "1.0.0",
+  "description": "HooshYar AI v2 — Interactive 3D WebGL Scroll Experience inspired by Igloo Inc (by Mostafa Amiri)",
+  "main": "index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/musioamiri123/hooshyar-3d-v2.git"
+  },
+  "keywords": [],
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/musioamiri123/hooshyar-3d-v2/issues"
+  },
+  "homepage": "https://github.com/musioamiri123/hooshyar-3d-v2#readme",
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
