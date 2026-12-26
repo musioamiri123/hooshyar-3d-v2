@@ -3,44 +3,44 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>کارخانه هوشمند هوش‌یار سازمانی | دفتر مدیریت تا خط تولید ربات‌های AI</title>
+    <title>هوش‌یار سازمانی | برج هوشمند و کارخانه ایجنت‌های AI (نسخه آینده‌نگر)</title>
     <meta
       name="description"
-      content="تجربه تعاملی سه‌بعدی کارخانه تکنولوژی هوش‌یار سازمانی (مصطفی امیری): از دفتر مدیریت اصلی تا طبقات پایین خط تولید ربات‌ها و ایجنت‌های هوشمند، اتوماسیون تلگرام از ۱۸ میلیون تومان."
+      content="تجربه سه‌بعدی آینده‌نگر هوش‌یار سازمانی (مصطفی امیری): از دفتر فرماندهی پنت‌هاوس تا طبقات رباتیک و ایجنت‌های هوشمند، اتوماسیون و پنل تلگرام از ۱۸ میلیون تومان."
     />
-    <meta name="theme-color" content="#1b232e" />
+    <meta name="theme-color" content="#03050c" />
     <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg" />
     <link rel="preload" href="./assets/fonts/Aviny.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="./assets/fonts/Estedad-FD-VF.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="stylesheet" href="./assets/styles.css" />
   </head>
   <body>
-    <!-- Fullscreen Real-Time 3D Tech Factory Canvas -->
-    <canvas id="webgl-canvas" class="webgl-canvas" aria-label="Interactive 3D HooshYar Tech Factory"></canvas>
-    <div class="atmosphere-grain" aria-hidden="true"></div>
+    <!-- Fullscreen Real-Time 3D WebGL Cybernetic Tower -->
+    <canvas id="webgl-canvas" class="webgl-canvas" aria-label="Interactive 3D Futuristic HooshYar AI Tower"></canvas>
+    <div class="spatial-vignette" aria-hidden="true"></div>
 
-    <!-- Minimal Industrial-Tech HUD Header -->
+    <!-- Floating Minimal Spatial HUD Header -->
     <header class="hud-header" id="hud-header">
-      <div class="hud-brand">
-        <span class="hud-mark" aria-hidden="true"></span>
+      <a href="#floor-0" class="hud-brand">
+        <span class="hud-orb" aria-hidden="true"></span>
         <div class="hud-brand-text">
           <strong data-i18n="brand">هوش‌یار سازمانی</strong>
-          <span class="hud-mono">AI TECH FACTORY // V2.1</span>
+          <span class="hud-mono">NEURAL TOWER // V3</span>
         </div>
-      </div>
+      </a>
 
-      <nav class="hud-chapters" aria-label="Factory Floors">
-        <button type="button" class="hud-chapter-btn is-active" data-scroll-target="0">
-          <span class="hud-mono">FL 00</span>
-          <span data-i18n="chapters.hq">دفتر مدیریت</span>
+      <nav class="hud-chapters" aria-label="Tower Sections">
+        <button type="button" class="hud-chapter-btn is-active" data-floor-jump="0">
+          <span class="hud-mono">00</span>
+          <span data-i18n="chapters.hq">دفتر فرماندهی</span>
         </button>
-        <button type="button" class="hud-chapter-btn" data-scroll-target="0.34">
-          <span class="hud-mono">FL -01..-04</span>
-          <span data-i18n="chapters.factory">طبقات ربات‌ها</span>
+        <button type="button" class="hud-chapter-btn" data-floor-jump="1">
+          <span class="hud-mono">-01..-04</span>
+          <span data-i18n="chapters.factory">کارخانه ربات‌ها</span>
         </button>
-        <button type="button" class="hud-chapter-btn" data-scroll-target="0.96">
-          <span class="hud-mono">FL -05</span>
-          <span data-i18n="chapters.core">هسته مرکزی</span>
+        <button type="button" class="hud-chapter-btn" data-floor-jump="5">
+          <span class="hud-mono">-05</span>
+          <span data-i18n="chapters.core">هسته کوانتومی</span>
         </button>
       </nav>
 
@@ -54,76 +54,100 @@
       </div>
     </header>
 
-    <!-- Fixed Corner Factory Elevator Telemetry HUD -->
+    <!-- Floating Vertical Spatial Elevator Rail (Desktop) -->
+    <nav class="elevator-rail" id="elevator-rail" aria-label="Elevator Floor Selector">
+      <div class="rail-track" aria-hidden="true">
+        <span class="rail-beam" id="rail-beam"></span>
+      </div>
+      <div class="rail-buttons" id="rail-buttons"></div>
+    </nav>
+
+    <!-- Compact Corner Elevator Telemetry -->
     <aside class="hud-telemetry" aria-hidden="true">
-      <div class="telemetry-row">
-        <span class="hud-mono">ELEVATOR</span>
-        <strong class="hud-mono" id="hud-floor">FL 00 // HQ</strong>
-      </div>
-      <div class="telemetry-track">
-        <span class="telemetry-fill" id="hud-progress-fill"></span>
-      </div>
-      <div class="telemetry-row telemetry-coords">
-        <span class="hud-mono" id="hud-status-line">AGENTS: 12 ACTIVE</span>
-        <span class="hud-mono telemetry-amber" id="hud-elev-meters">00.0M</span>
-      </div>
+      <span class="live-dot"></span>
+      <span class="hud-mono" id="hud-floor">FL 00 // HQ PENTHOUSE</span>
+      <span class="hud-mono telemetry-sep">|</span>
+      <span class="hud-mono telemetry-cyan" id="hud-elev-meters">00.0M</span>
     </aside>
 
-    <!-- Scroll-Driven Vertical Elevator Track -->
-    <main class="scroll-track" id="scroll-track">
-      <!-- FLOOR 00: Executive Tech HQ Office -->
-      <section class="story-section section-hero" data-act="1">
-        <div class="story-container">
-          <p class="hud-kicker hud-mono" data-i18n="hero.kicker">FLOOR 00 // EXECUTIVE COMMAND HQ</p>
-          <h1 class="hero-title" data-i18n="hero.title">
-            دفتر مدیریت هوش‌یار؛ جایی که کارخانه ایجنت‌های AI را هدایت می‌کنیم
-          </h1>
-          <p class="hero-lead" data-i18n="hero.lead">
-            از اینجا به طبقات پایین کارخانه تکنولوژی برو و ببین چطور بازوهای رباتیک، ایجنت‌های هوشمند و پنل مدیریت تلگرام (شروع از ۱۸ میلیون تومان) کارهای تکراری کسب‌وکارت را ۲۴ ساعته انجام می‌دهند.
-          </p>
-          <div class="hero-actions">
-            <button type="button" class="btn-solid" id="hero-explore-btn" data-i18n="hero.exploreBtn">
-              ورود به طبقات کارخانه ↓
-            </button>
-            <a
-              href="https://musioamiri123.github.io/hooshyar-b2b-landing/live-demo.html"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-glass"
-              data-i18n="hero.voiceBtn"
-            >
-              🎙️ گفت‌وگوی زنده با هوش‌آوا
-            </a>
+    <!-- 6 Full-Viewport Cinematic Elevator Stops -->
+    <main class="tower-track" id="tower-track">
+      <!-- FLOOR 00: Futuristic Glass Executive HQ Penthouse -->
+      <section class="floor-stage stage-hero" id="floor-0" data-floor="0">
+        <div class="stage-inner">
+          <div class="spatial-dock hero-dock">
+            <div class="dock-eyebrow">
+              <span class="live-dot"></span>
+              <span class="hud-mono" data-i18n="hero.kicker">FLOOR 00 // EXECUTIVE COMMAND HQ</span>
+            </div>
+            <h1 class="hero-title" data-i18n="hero.title">
+              فرماندهی آینده؛ جایی که کارخانه هوش مصنوعی کسب‌وکارت را هدایت می‌کنیم
+            </h1>
+            <p class="hero-lead" data-i18n="hero.lead">
+              از دفتر مرکزی با آسانسور شیشه‌ای به طبقات پایین برو و ببین چطور ایجنت‌ها، ربات‌های هوشمند و پنل تلگرام (شروع از ۱۸ میلیون تومان) کسب‌وکارت را ۲۴ ساعته خودکار می‌کنند.
+            </p>
+            <div class="hero-actions">
+              <button type="button" class="btn-neon" id="hero-explore-btn" data-i18n="hero.exploreBtn">
+                شروع فرود به طبقات کارخانه ↓
+              </button>
+              <a
+                href="https://musioamiri123.github.io/hooshyar-b2b-landing/live-demo.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-spatial"
+                data-i18n="hero.voiceBtn"
+              >
+                🎙️ گفت‌وگوی زنده با هوش‌آوا
+              </a>
+            </div>
           </div>
         </div>
         <div class="scroll-hint hud-mono" id="scroll-hint" data-i18n="hero.scrollHint">
-          ELEVATOR READY // برای رفتن به طبقات پایین اسکرول کنید
+          SCROLL TO DESCEND // برای رفتن به طبقات رباتیک اسکرول کنید
         </div>
       </section>
 
-      <!-- FLOORS -01 TO -04: Active Robotics & AI Agent Factory Floors -->
-      <section class="story-section section-factory" data-act="2">
-        <div class="story-container factory-overlay">
-          <div class="factory-header">
-            <p class="hud-kicker hud-mono">FLOORS -01 TO -04 // ACTIVE ROBOTICS & AGENTS</p>
-            <h2 data-i18n="factory.title">طبقات کارخانه؛ ربات‌ها و ایجنت‌ها در حال کارند</h2>
-            <p data-i18n="factory.subtitle">
-              با اسکرول از هر طبقه عبور کن و روی ایستگاه سه‌بعدی یا دکمه‌های زیر کلیک کن تا جزئیات هر بخش کارخانه باز بشه.
-            </p>
-          </div>
-
-          <div class="floor-selector" id="floor-selector" role="tablist"></div>
+      <!-- FLOOR -01: AI Agents & Telegram CRM Vault -->
+      <section class="floor-stage" id="floor-1" data-floor="1">
+        <div class="stage-inner">
+          <article class="spatial-dock floor-dock" data-station-card="1"></article>
         </div>
       </section>
 
-      <!-- FLOOR -05: Central AI Reactor & Direct Dispatch Hub -->
-      <section class="story-section section-portal" data-act="3">
-        <div class="story-container">
-          <div class="portal-card">
-            <p class="hud-kicker hud-mono">FLOOR -05 // CENTRAL AI REACTOR &amp; DISPATCH</p>
-            <h2 data-i18n="portal.title">خط تولید هوشمند کسب‌وکارت را راه‌اندازی کنیم؟</h2>
+      <!-- FLOOR -02: Autonomous Robotics Assembly Line -->
+      <section class="floor-stage" id="floor-2" data-floor="2">
+        <div class="stage-inner">
+          <article class="spatial-dock floor-dock" data-station-card="2"></article>
+        </div>
+      </section>
+
+      <!-- FLOOR -03: HooshAva 3D Holographic Voice Lab -->
+      <section class="floor-stage" id="floor-3" data-floor="3">
+        <div class="stage-inner">
+          <article class="spatial-dock floor-dock" data-station-card="3"></article>
+        </div>
+      </section>
+
+      <!-- FLOOR -04: AI Cinema Studio & Corporate Academy -->
+      <section class="floor-stage" id="floor-4" data-floor="4">
+        <div class="stage-inner">
+          <article class="spatial-dock floor-dock" data-station-card="4"></article>
+        </div>
+      </section>
+
+      <!-- FLOOR -05: Quantum AI Core & Direct Dispatch Portal -->
+      <section class="floor-stage stage-portal" id="floor-5" data-floor="5">
+        <div class="stage-inner stage-center">
+          <div class="spatial-dock portal-dock">
+            <div class="dock-eyebrow">
+              <span class="live-dot"></span>
+              <span class="hud-mono">FLOOR -05 // QUANTUM AI CORE &amp; DISPATCH</span>
+            </div>
+            <h2 class="portal-title" data-i18n="portal.title">
+              آماده‌ای خط تولید هوشمند کسب‌وکارت را روشن کنیم؟
+            </h2>
             <p class="portal-desc" data-i18n="portal.desc">
-              ساخت اتوماسیون و پنل مدیریتی تلگرام از ۱۸ میلیون تومان شروع می‌شه. برای بررسی رایگان فرآیندهای شرکتت فرم زیر رو پر کن یا مستقیم به ربات تلگرام پیام بده.
+              ساخت اتوماسیون و پنل مدیریتی تلگرام از ۱۸ میلیون تومان شروع می‌شه. فرم مشاوره رایگان را پر کن یا مستقیم با ربات هوشمند تلگرام گفت‌وگو کن.
             </p>
 
             <div class="portal-metrics">
@@ -133,23 +157,23 @@
               </div>
               <div class="p-metric">
                 <strong data-i18n="portal.m2Val">تا ۶۰٪</strong>
-                <span data-i18n="portal.m2Lbl">کاهش وقت کارهای تکراری</span>
+                <span data-i18n="portal.m2Lbl">صرفه‌جویی در وقت و هزینه</span>
               </div>
               <div class="p-metric">
                 <strong data-i18n="portal.m3Val">۲۴/۷</strong>
-                <span data-i18n="portal.m3Lbl">کارکرد بدون توقف ایجنت‌ها</span>
+                <span data-i18n="portal.m3Lbl">عملکرد بی‌وقفه ایجنت‌های AI</span>
               </div>
             </div>
 
             <div class="portal-actions">
-              <button type="button" class="btn-solid" id="portal-consult-btn" data-i18n="portal.formCta">
+              <button type="button" class="btn-neon" id="portal-consult-btn" data-i18n="portal.formCta">
                 پر کردن فرم مشاوره رایگان
               </button>
               <a
                 href="https://t.me/hoshyar_helpbot"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-glass"
+                class="btn-spatial"
                 data-i18n="portal.tgCta"
               >
                 ربات تلگرام @hoshyar_helpbot ↗
@@ -158,7 +182,7 @@
                 href="https://musioamiri123.github.io/hooshyar-b2b-landing/"
                 target="_blank"
                 rel="noopener noreferrer"
-                class="btn-glass"
+                class="btn-spatial"
                 data-i18n="portal.classicCta"
               >
                 نسخه کلاسیک سایت ↗
@@ -168,14 +192,14 @@
             <div class="portal-socials">
               <a href="https://www.youtube.com/@mostafa.amirii" target="_blank" rel="noopener noreferrer">YouTube // @mostafa.amirii</a>
               <a href="https://www.instagram.com/musioamiri" target="_blank" rel="noopener noreferrer">Instagram // @musioamiri</a>
-              <a href="https://musioamiri123.github.io/hooshyar-b2b-landing/live-demo.html" target="_blank" rel="noopener noreferrer">3D Voice Demo // HooshAva</a>
+              <a href="https://musioamiri123.github.io/hooshyar-b2b-landing/live-demo.html" target="_blank" rel="noopener noreferrer">HooshAva 3D Voice ↗</a>
             </div>
           </div>
         </div>
       </section>
     </main>
 
-    <!-- Frosted Steel Station Inspection Drawer -->
+    <!-- Spatial Glass Floor Blueprint Drawer (Opens on 3D canvas click or Details button) -->
     <aside class="service-drawer" id="service-drawer" hidden aria-live="polite">
       <div class="drawer-head">
         <span class="hud-mono drawer-code" id="drawer-code">FLOOR -01 // BAY 01</span>
@@ -186,8 +210,8 @@
       <p class="drawer-desc" id="drawer-desc"></p>
       <ul class="drawer-points" id="drawer-points"></ul>
       <div class="drawer-actions">
-        <button type="button" class="btn-solid" id="drawer-book-btn" data-i18n="drawer.cta">
-          درخواست مشاوره این بخش
+        <button type="button" class="btn-neon btn-full" id="drawer-book-btn" data-i18n="drawer.cta">
+          درخواست مشاوره این طبقه
         </button>
       </div>
     </aside>
@@ -232,7 +256,7 @@
             <label for="f-challenge" data-i18n="modal.challenge">کدام بخش یا چالش برایتان مهم‌تر است؟</label>
             <textarea id="f-challenge" rows="3" required placeholder="مثلاً: ساخت اتوماسیون و پنل مدیریتی تلگرام (پکیج شروع از ۱۸ میلیون)..."></textarea>
           </div>
-          <button type="submit" class="btn-solid btn-full" id="f-submit" data-i18n="modal.submit">
+          <button type="submit" class="btn-neon btn-full" id="f-submit" data-i18n="modal.submit">
             ارسال درخواست مشاوره رایگان
           </button>
           <div class="f-status" id="f-status" hidden></div>
