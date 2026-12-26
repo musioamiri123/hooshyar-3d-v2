@@ -2,13 +2,15 @@ import { createHooshYar3DScene } from './scene3d.js';
 
 const WORKER_API_URL = 'https://hooshyar-telegram-bot.mostafahz1392.workers.dev/api/consultation';
 
+const FLOOR_SCROLL_TARGETS = [0.32, 0.46, 0.60, 0.74];
+
 const COPY = {
   fa: {
     brand: 'هوش‌یار سازمانی',
     chapters: {
-      sanctuary: 'ورودی',
-      monoliths: 'خدمات ۳D',
-      portal: 'ارتباط زنده',
+      hq: 'دفتر مدیریت',
+      factory: 'طبقات ربات‌ها',
+      core: 'هسته مرکزی',
     },
     sound: {
       off: 'صدا: خاموش',
@@ -18,33 +20,33 @@ const COPY = {
       book: 'مشاوره رایگان',
     },
     hero: {
-      kicker: 'HOOSHYAR AI // MOSTAFA AMIRI',
-      title: 'آینده‌ی خودکارِ کسب‌وکارت را در فضای سه‌بعدی لمس کن',
-      lead: 'اتوماسیون هوشمند، ربات پاسخ‌گوی ۲۴ ساعته صوتی و پنل مدیریتی تلگرام (شروع از ۱۸ میلیون تومان) — طراحی‌شده برای کاهش هزینه‌ها و رشد سریع فروش.',
-      exploreBtn: 'شروع سفر سه‌بعدی ↓',
+      kicker: 'FLOOR 00 // EXECUTIVE COMMAND HQ',
+      title: 'دفتر مدیریت هوش‌یار؛ جایی که کارخانه ایجنت‌های AI را هدایت می‌کنیم',
+      lead: 'از اینجا به طبقات پایین کارخانه تکنولوژی برو و ببین چطور بازوهای رباتیک، ایجنت‌های هوشمند و پنل مدیریت تلگرام (شروع از ۱۸ میلیون تومان) کارهای تکراری کسب‌وکارت را ۲۴ ساعته انجام می‌دهند.',
+      exploreBtn: 'ورود به طبقات کارخانه ↓',
       voiceBtn: '🎙️ گفت‌وگوی زنده با هوش‌آوا',
-      scrollHint: 'SCROLL TO DESCEND // اسکرول کنید',
+      scrollHint: 'ELEVATOR READY // برای رفتن به طبقات پایین اسکرول کنید',
     },
-    monoliths: {
-      title: 'روی هر مکعب کریستالی کلیک کن تا جزئیاتش باز بشه',
+    factory: {
+      title: 'طبقات کارخانه؛ ربات‌ها و ایجنت‌ها در حال کارند',
       subtitle:
-        'با حرکت ماوس یا لمس صفحه، مکعب‌های سه‌بعدی زنده واکنش نشون می‌دن؛ یا از لیست زیر مستقیم سرویس مورد نظرت رو انتخاب کن.',
+        'با اسکرول از هر طبقه عبور کن و روی ایستگاه سه‌بعدی یا دکمه‌های زیر کلیک کن تا جزئیات هر بخش کارخانه باز بشه.',
     },
     portal: {
-      title: 'آماده‌ای سیستم هوشمند کسب‌وکارت رو بسازیم؟',
-      desc: 'پکیج شروع سریع اتوماسیون و پنل مدیریتی تلگرام از ۱۸ میلیون تومان شروع می‌شه. برای جزئیات دقیق فرم مشاوره رایگان رو پر کن یا مستقیم با ربات هوشمند تلگرام صحبت کن.',
+      title: 'خط تولید هوشمند کسب‌وکارت را راه‌اندازی کنیم؟',
+      desc: 'ساخت اتوماسیون و پنل مدیریتی تلگرام از ۱۸ میلیون تومان شروع می‌شه. برای بررسی رایگان فرآیندهای شرکتت فرم زیر رو پر کن یا مستقیم به ربات تلگرام پیام بده.',
       m1Val: '۱۸ میلیون',
       m1Lbl: 'شروع اتوماسیون و پنل تلگرام',
       m2Val: 'تا ۶۰٪',
       m2Lbl: 'کاهش وقت کارهای تکراری',
       m3Val: '۲۴/۷',
-      m3Lbl: 'پاسخ‌گویی صوتی و متنی',
+      m3Lbl: 'کارکرد بدون توقف ایجنت‌ها',
       formCta: 'پر کردن فرم مشاوره رایگان',
       tgCta: 'ربات تلگرام @hoshyar_helpbot ↗',
       classicCta: 'نسخه کلاسیک سایت ↗',
     },
     drawer: {
-      cta: 'درخواست مشاوره این خدمت',
+      cta: 'درخواست مشاوره این بخش',
     },
     modal: {
       title: 'رزرو گپ رایگان ۳۰ دقیقه‌ای',
@@ -53,7 +55,7 @@ const COPY = {
       company: 'نام کسب‌وکار یا کارخانه',
       size: 'اندازه تیم',
       contact: 'شماره تماس یا ایمیل',
-      challenge: 'کدام خدمت یا چالش برایتان مهم‌تر است؟',
+      challenge: 'کدام بخش یا چالش برایتان مهم‌تر است؟',
       submit: 'ارسال درخواست مشاوره رایگان',
       sending: 'در حال ارسال مستقیم به پنل تلگرام...',
       ok: 'درخواست شما با موفقیت ثبت شد! به‌زودی با شما تماس می‌گیریم.',
@@ -62,10 +64,11 @@ const COPY = {
     },
     services: [
       {
-        code: 'UNIT // 01',
-        title: 'اتوماسیون و پنل مدیریتی تلگرام',
+        floor: 'FL -01',
+        code: 'FLOOR -01 // TELEGRAM CRM BAY',
+        title: 'بخش ۱: اتوماسیون و پنل مدیریتی تلگرام',
         price: 'شروع از ۱۸ میلیون تومان',
-        desc: 'پاسخ‌گویی ۲۴ ساعته هوشمند به مشتریان، ثبت خودکار سرنخ‌ها و مدیریت سفارش‌ها داخل پنل اختصاصی تلگرام بدون نیاز به نیروی اضافی.',
+        desc: 'در این طبقه ایجنت‌های هوشمند ۲۴ ساعته به پیام‌های مشتریان پاسخ می‌دهند، سرنخ‌ها را در سرور CRM ثبت می‌کنند و گزارش فوری به مدیر می‌فرستند.',
         points: [
           'پاسخ‌گویی ترکیبی صوتی (فارسی طبیعی) و متنی ۲۴ ساعته',
           'ذخیره خودکار اطلاعات مشتریان و ارسال گزارش فوری به مدیر',
@@ -74,38 +77,41 @@ const COPY = {
         prefill: 'درخواست اطلاعات بیشتر درباره ساخت اتوماسیون و پنل مدیریتی تلگرام (شروع از ۱۸ میلیون تومان).',
       },
       {
-        code: 'UNIT // 02',
-        title: 'کاهش هزینه و خودکارسازی فرآیندها',
+        floor: 'FL -02',
+        code: 'FLOOR -02 // ROBOTICS ASSEMBLY LINE',
+        title: 'بخش ۲: خط خودکارسازی و کاهش هزینه‌ها',
         price: 'تا ۶۰٪ صرفه‌جویی وقت و هزینه',
-        desc: 'حذف کارهای تکراری فروش، پیگیری مشتری، گزارش‌گیری روزانه و اتصال ابزارهای کسب‌وکار به یک سیستم خودکار و کم‌خطا.',
+        desc: 'بازوهای رباتیک نرم‌افزاری ما کارهای تکراری فروش، پیگیری سفارش، فاکتور و گزارش‌گیری روزانه را بدون خطا و بدون نیاز به نیروی اضافه انجام می‌دهند.',
         points: [
-          'ممیزی دقیق فرآیندهای هزینه‌بر و طراحی نقشه اتوماسیون',
-          'گزارش‌دهی هوشمند مدیریتی بدون اکسل‌کاری دستی',
+          'ممیزی دقیق فرآیندهای هزینه‌بر و طراحی خط اتوماسیون',
+          'اتصال خودکار فرم‌ها، اکسل‌ها و پیام‌رسان‌ها به یک جریان منظم',
           'پیاده‌سازی سریع و آموزش کامل به تیم فعلی شما',
         ],
         prefill: 'درخواست ممیزی و خودکارسازی فرآیندهای کسب‌وکار برای کاهش هزینه‌ها.',
       },
       {
-        code: 'UNIT // 03',
-        title: 'ربات صوتی سه‌بعدی و مدیریت ۲۴ ساعته',
-        price: 'تجربه اختصاصی هوش‌آوا + تلگرام',
-        desc: 'دستیار صوتی تعاملی با چهره سه‌بعدی برای وب‌سایت و مشتریان ویژه (VIP) که زنده با مخاطب صحبت می‌کند و او را به خرید هدایت می‌کند.',
+        floor: 'FL -03',
+        code: 'FLOOR -03 // HOOSHAVA VOICE LAB',
+        title: 'بخش ۳: آزمایشگاه ربات صوتی سه‌بعدی (هوش‌آوا)',
+        price: 'تجربه اختصاصی وب‌سایت و مشتریان VIP',
+        desc: 'آزمایشگاه ایجنت‌های صوتی تعاملی با چهره سه‌بعدی که زنده با بازدیدکنندگان سایت به فارسی و انگلیسی صحبت می‌کنند و آن‌ها را به تلگرام یا خرید هدایت می‌کنند.',
         points: [
-          'مکالمه صوتی زنده فارسی و انگلیسی روی سایت',
-          'هدایت هوشمند مشتری به تلگرام یا فرم مشاوره',
-          'قابل سفارشی‌سازی کامل با لحن و هویت برند شما',
+          'مکالمه صوتی زنده فارسی و انگلیسی داخل مرورگر',
+          'هدایت هوشمند مشتری به ربات تلگرام یا فرم مشاوره',
+          'قابل سفارشی‌سازی کامل با لحن و دانش برند شما',
         ],
         prefill: 'علاقه‌مند به پیاده‌سازی ربات صوتی سه‌بعدی (مشابه هوش‌آوا) برای وب‌سایت کسب‌وکارم هستم.',
       },
       {
-        code: 'UNIT // 04',
-        title: 'استودیو محتوا، تصویربرداری و آکادمی AI',
+        floor: 'FL -04',
+        code: 'FLOOR -04 // CONTENT & ACADEMY FOUNDRY',
+        title: 'بخش ۴: استودیو محتوا، تصویربرداری و آکادمی AI',
         price: 'تولید محتوای حرفه‌ای + آموزش تیم',
-        desc: 'تولید ویدیوهای صنعتی و تبلیغاتی، محتوای هوشمند برند و کارگاه‌های عملی آموزش هوش مصنوعی برای مدیران و پرسنل.',
+        desc: 'کارگاه تولید ویدیوهای صنعتی، تیزرهای هوشمند AI و آموزش عملی کارمندان و مدیران برای بهره‌وری حداکثری از ابزارهای هوش مصنوعی.',
         points: [
           'تصویربرداری، تدوین و تولید محتوای AI برای اینستاگرام و یوتیوب',
           'ساخت تیزر و محتوای معرفی محصول با هزینه بهینه',
-          'دوره‌های کاربردی هوش مصنوعی اختصاصی تیم فروش و بازاریابی',
+          'کارگاه‌های کاربردی هوش مصنوعی اختصاصی تیم فروش و بازاریابی',
         ],
         prefill: 'درخواست مشاوره برای استودیو تولید محتوا، تصویربرداری یا آموزش هوش مصنوعی تیم.',
       },
@@ -114,9 +120,9 @@ const COPY = {
   en: {
     brand: 'HooshYar AI',
     chapters: {
-      sanctuary: 'Sanctuary',
-      monoliths: '3D Services',
-      portal: 'Live Portal',
+      hq: 'HQ Office',
+      factory: 'Robot Floors',
+      core: 'AI Core',
     },
     sound: {
       off: 'Audio: Off',
@@ -126,33 +132,33 @@ const COPY = {
       book: 'Free Consult',
     },
     hero: {
-      kicker: 'HOOSHYAR AI // MOSTAFA AMIRI',
-      title: 'Step Inside the Automated Future of Your Business',
-      lead: 'Intelligent workflow automation, 24/7 bilingual voice AI agents, and custom Telegram management panels (starting from 18M Toman) — built to cut operational costs.',
-      exploreBtn: 'Start 3D Descent ↓',
+      kicker: 'FLOOR 00 // EXECUTIVE COMMAND HQ',
+      title: 'HooshYar Executive HQ — Directing Your Autonomous AI Factory',
+      lead: 'Ride the glass elevator down into our tech factory to see robotic workflows, 24/7 AI agents, and custom Telegram panels (starting from 18M Toman) running live operations.',
+      exploreBtn: 'Descend to Robot Floors ↓',
       voiceBtn: '🎙️ Live Talk with HooshAva',
-      scrollHint: 'SCROLL TO DESCEND',
+      scrollHint: 'ELEVATOR READY // SCROLL TO DESCEND TO FACTORY FLOORS',
     },
-    monoliths: {
-      title: 'Click Any Floating Crystal Cube to Inspect',
+    factory: {
+      title: 'Lower Factory Floors — Robots & AI Agents at Work',
       subtitle:
-        'Move your pointer to interact with the real-time 3D monoliths, or pick a unit directly below to open its blueprint.',
+        'Scroll past each working floor and click any 3D robotics bay or floor button below to inspect its automation blueprint.',
     },
     portal: {
-      title: 'Ready to Deploy Your Automated AI System?',
+      title: 'Ready to Launch Your Business AI Production Line?',
       desc: 'Telegram automation & management panels start at 18M Toman. Submit the free consultation form below or message our live Telegram AI assistant directly.',
       m1Val: '18M',
       m1Lbl: 'Telegram Panel Starting Tier',
       m2Val: 'Up to 60%',
       m2Lbl: 'Less Repetitive Busywork',
       m3Val: '24/7',
-      m3Lbl: 'Voice & Text AI Coverage',
+      m3Lbl: 'Non-Stop AI Agent Runtime',
       formCta: 'Book Free Consultation',
       tgCta: 'Telegram Bot @hoshyar_helpbot ↗',
       classicCta: 'Classic Website ↗',
     },
     drawer: {
-      cta: 'Request Consultation for This Unit',
+      cta: 'Request Consultation for This Floor',
     },
     modal: {
       title: 'Book a Free 30-Min Strategy Call',
@@ -161,7 +167,7 @@ const COPY = {
       company: 'Business or Factory Name',
       size: 'Team Size',
       contact: 'Phone or Email',
-      challenge: 'Which service or challenge matters most?',
+      challenge: 'Which factory bay or challenge matters most?',
       submit: 'Send Free Consultation Request',
       sending: 'Syncing directly to Telegram CRM...',
       ok: 'Request received! We will reach out shortly.',
@@ -170,10 +176,11 @@ const COPY = {
     },
     services: [
       {
-        code: 'UNIT // 01',
-        title: 'Telegram Automation & Admin Panel',
+        floor: 'FL -01',
+        code: 'FLOOR -01 // TELEGRAM CRM BAY',
+        title: 'Bay 1: Telegram Automation & Admin Panel',
         price: 'Starting from 18M Toman',
-        desc: '24/7 AI customer responses, automatic lead capture, and order tracking inside a custom Telegram panel without extra headcount.',
+        desc: 'Active AI agent drones reply to customer chats 24/7, log leads to your CRM server racks, and ping management in real time.',
         points: [
           'Hybrid natural Persian/English voice & text replies 24/7',
           'Automatic lead logging with instant owner notifications',
@@ -182,22 +189,24 @@ const COPY = {
         prefill: 'Interested in Telegram Automation & Management Panel (starting from 18M Toman).',
       },
       {
-        code: 'UNIT // 02',
-        title: 'Cost Reduction & Workflow Automation',
+        floor: 'FL -02',
+        code: 'FLOOR -02 // ROBOTICS ASSEMBLY LINE',
+        title: 'Bay 2: Workflow Automation & Cost Reduction',
         price: 'Up to 60% Time & Cost Savings',
-        desc: 'Eliminate repetitive sales follow-ups, manual reporting, and fragmented tools with a streamlined automated backbone.',
+        desc: 'Automated software robotics handle repetitive follow-ups, invoicing, daily reporting, and tool integrations without manual errors.',
         points: [
-          'Deep operational audit & high-ROI automation roadmap',
+          'Deep operational audit & high-ROI automation pipeline',
           'Automated management dashboards without manual spreadsheets',
           'Fast rollout with hands-on onboarding for your staff',
         ],
         prefill: 'Interested in business process automation to cut costs and save team hours.',
       },
       {
-        code: 'UNIT // 03',
-        title: '3D Voice AI Agent & 24/7 Concierge',
-        price: 'HooshAva 3D + Telegram Sync',
-        desc: 'Interactive 3D talking AI face for your website and VIP customers that speaks live and routes qualified leads to Telegram.',
+        floor: 'FL -03',
+        code: 'FLOOR -03 // HOOSHAVA VOICE LAB',
+        title: 'Bay 3: HooshAva 3D Voice Agent Lab',
+        price: 'Interactive Web & VIP AI Concierge',
+        desc: 'Our live 3D voice AI laboratory powers interactive web hosts that speak Persian & English and guide VIP leads straight to Telegram.',
         points: [
           'Real-time Persian & English voice conversation in-browser',
           'Smart handoff into Telegram bot or booking form',
@@ -206,10 +215,11 @@ const COPY = {
         prefill: 'Interested in a custom 3D talking voice AI assistant like HooshAva for our website.',
       },
       {
-        code: 'UNIT // 04',
-        title: 'Content Studio, Videography & AI Academy',
+        floor: 'FL -04',
+        code: 'FLOOR -04 // CONTENT & ACADEMY FOUNDRY',
+        title: 'Bay 4: AI Content Studio & Corporate Academy',
         price: 'Production + Practical Team Training',
-        desc: 'Industrial & commercial video production, AI-assisted content pipelines, and practical workshops for managers and teams.',
+        desc: 'Industrial video production, AI-enhanced brand content, and hands-on workshops training your staff to master AI daily.',
         points: [
           'End-to-end shooting, editing & AI visuals for Instagram/YouTube',
           'High-impact product storytelling at optimized budgets',
@@ -223,20 +233,21 @@ const COPY = {
 
 let currentLang = 'fa';
 let soundOn = false;
-let activeUnitIndex = -1;
+let activeStationIndex = -1;
 
 const canvas = document.getElementById('webgl-canvas');
-const hudDepth = document.getElementById('hud-depth');
+const hudFloor = document.getElementById('hud-floor');
 const hudProgressFill = document.getElementById('hud-progress-fill');
-const hudCoords = document.getElementById('hud-coords');
-const hudActCode = document.getElementById('hud-act-code');
+const hudStatusLine = document.getElementById('hud-status-line');
+const hudElevMeters = document.getElementById('hud-elev-meters');
+const scrollHint = document.getElementById('scroll-hint');
 const chapterBtns = Array.from(document.querySelectorAll('.hud-chapter-btn'));
 
 const soundToggle = document.getElementById('sound-toggle');
 const soundLabel = document.getElementById('sound-label');
 const langToggle = document.getElementById('lang-toggle');
 const heroExploreBtn = document.getElementById('hero-explore-btn');
-const monolithSelector = document.getElementById('monolith-selector');
+const floorSelector = document.getElementById('floor-selector');
 
 const drawer = document.getElementById('service-drawer');
 const drawerCode = document.getElementById('drawer-code');
@@ -264,26 +275,37 @@ function getNestedValue(obj, path) {
   return path.split('.').reduce((acc, key) => (acc && acc[key] !== undefined ? acc[key] : null), obj);
 }
 
-// Initialize 3D Scene
+function getFloorTelemetry(scroll) {
+  if (scroll < 0.2) return { label: 'FL 00 // HQ OFFICE', status: 'COMMAND DECK ONLINE', chapter: 0 };
+  if (scroll < 0.39) return { label: 'FL -01 // CRM BAY', status: 'TELEGRAM AGENTS LIVE', chapter: 1 };
+  if (scroll < 0.54) return { label: 'FL -02 // ROBOTICS', status: 'ARMS & CONVEYOR ACTIVE', chapter: 1 };
+  if (scroll < 0.68) return { label: 'FL -03 // VOICE LAB', status: 'HOOSHAVA AUDIO SYNC', chapter: 1 };
+  if (scroll < 0.84) return { label: 'FL -04 // FOUNDRY', status: 'STUDIO RIGS RUNNING', chapter: 1 };
+  return { label: 'FL -05 // AI CORE', status: 'REACTOR AT 100%', chapter: 2 };
+}
+
+// Initialize 3D Tech Factory Scene
 const sceneApi = createHooshYar3DScene(canvas, {
-  onSelectMonolith(index) {
+  onSelectStation(index) {
     openServiceDrawer(index, true);
   },
-  onTelemetry({ scroll, x, y }) {
-    const meters = String(Math.round(scroll * 320)).padStart(3, '0');
-    if (hudDepth) hudDepth.textContent = `${meters}M`;
-    if (hudProgressFill) hudProgressFill.style.width = `${Math.max(4, Math.round(scroll * 100))}%`;
-    if (hudCoords) {
-      const fx = (x * 45).toFixed(1).padStart(4, ' ');
-      const fy = (y * 45).toFixed(1).padStart(4, ' ');
-      hudCoords.textContent = `X:${fx} / Y:${fy}`;
+  onTelemetry({ scroll }) {
+    const info = getFloorTelemetry(scroll);
+    if (hudFloor) hudFloor.textContent = info.label;
+    if (hudStatusLine) hudStatusLine.textContent = info.status;
+    if (hudElevMeters) {
+      const m = (scroll * 32.0).toFixed(1).padStart(4, '0');
+      hudElevMeters.textContent = scroll > 0.01 ? `-${m}M` : '00.0M';
+    }
+    if (hudProgressFill) {
+      hudProgressFill.style.width = `${Math.max(4, Math.round(scroll * 100))}%`;
+    }
+    if (scrollHint) {
+      scrollHint.classList.toggle('is-hidden', scroll > 0.06);
     }
 
-    const act = scroll < 0.25 ? 1 : scroll < 0.68 ? 2 : 3;
-    if (hudActCode) hudActCode.textContent = `ACT // 0${act}`;
-
     chapterBtns.forEach((btn, i) => {
-      btn.classList.toggle('is-active', i + 1 === act);
+      btn.classList.toggle('is-active', i === info.chapter);
     });
   },
 });
@@ -311,20 +333,20 @@ chapterBtns.forEach((btn) => {
 });
 
 if (heroExploreBtn) {
-  heroExploreBtn.addEventListener('click', () => scrollToFraction(0.36));
+  heroExploreBtn.addEventListener('click', () => scrollToFraction(0.32));
 }
 
-// Render 4 Service Monolith Selector Buttons
-function renderMonolithList() {
+// Render 4 Factory Floor Directory Buttons
+function renderFloorList() {
   const services = COPY[currentLang].services;
-  monolithSelector.innerHTML = '';
+  floorSelector.innerHTML = '';
 
   services.forEach((svc, idx) => {
     const btn = document.createElement('button');
     btn.type = 'button';
-    btn.className = `monolith-item-btn${idx === activeUnitIndex ? ' is-selected' : ''}`;
+    btn.className = `floor-item-btn${idx === activeStationIndex ? ' is-selected' : ''}`;
     btn.setAttribute('role', 'tab');
-    btn.setAttribute('aria-selected', idx === activeUnitIndex ? 'true' : 'false');
+    btn.setAttribute('aria-selected', idx === activeStationIndex ? 'true' : 'false');
 
     const left = document.createElement('div');
     const titleEl = document.createElement('strong');
@@ -334,21 +356,19 @@ function renderMonolithList() {
     left.appendChild(titleEl);
     left.appendChild(priceEl);
 
-    const codeEl = document.createElement('span');
-    codeEl.className = 'hud-mono';
-    codeEl.style.fontSize = '0.68rem';
-    codeEl.style.opacity = '0.72';
-    codeEl.textContent = `0${idx + 1}`;
+    const badge = document.createElement('span');
+    badge.className = 'floor-badge';
+    badge.textContent = svc.floor;
 
     btn.appendChild(left);
-    btn.appendChild(codeEl);
+    btn.appendChild(badge);
 
     btn.addEventListener('click', () => {
       openServiceDrawer(idx, false);
-      sceneApi.focusMonolith(idx);
+      sceneApi.focusStation(idx);
     });
 
-    monolithSelector.appendChild(btn);
+    floorSelector.appendChild(btn);
   });
 }
 
@@ -357,7 +377,7 @@ function openServiceDrawer(idx, fromCanvas) {
   const svc = services[idx];
   if (!svc) return;
 
-  activeUnitIndex = idx;
+  activeStationIndex = idx;
   drawerCode.textContent = svc.code;
   drawerTitle.textContent = svc.title;
   drawerPrice.textContent = svc.price;
@@ -371,30 +391,25 @@ function openServiceDrawer(idx, fromCanvas) {
   });
 
   drawer.hidden = false;
-  renderMonolithList();
+  renderFloorList();
 
   if (!fromCanvas) {
-    // Smoothly align camera near the chosen monolith if user is outside Act 02
-    const targetFrac = 0.34 + idx * 0.1;
-    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const currentFrac = window.scrollY / maxScroll;
-    if (Math.abs(currentFrac - targetFrac) > 0.16) {
-      scrollToFraction(targetFrac);
-    }
+    const targetFrac = FLOOR_SCROLL_TARGETS[idx] ?? 0.36;
+    scrollToFraction(targetFrac);
   }
 }
 
 function closeServiceDrawer() {
   drawer.hidden = true;
-  activeUnitIndex = -1;
-  sceneApi.focusMonolith(-1);
-  renderMonolithList();
+  activeStationIndex = -1;
+  sceneApi.focusStation(-1);
+  renderFloorList();
 }
 
 drawerClose.addEventListener('click', closeServiceDrawer);
 
 drawerBookBtn.addEventListener('click', () => {
-  const svc = COPY[currentLang].services[activeUnitIndex];
+  const svc = COPY[currentLang].services[activeStationIndex];
   openConsultModal(svc ? svc.prefill : '');
 });
 
@@ -423,10 +438,10 @@ function applyLanguage(lang) {
   });
 
   soundLabel.textContent = soundOn ? dict.sound.on : dict.sound.off;
-  renderMonolithList();
+  renderFloorList();
 
-  if (activeUnitIndex >= 0 && !drawer.hidden) {
-    openServiceDrawer(activeUnitIndex, true);
+  if (activeStationIndex >= 0 && !drawer.hidden) {
+    openServiceDrawer(activeStationIndex, true);
   }
 }
 
@@ -473,7 +488,7 @@ consultForm.addEventListener('submit', async (e) => {
     contact: fContact.value.trim(),
     challenge: fChallenge.value.trim(),
     lang: currentLang,
-    source: 'hooshyar-3d-v2',
+    source: 'hooshyar-3d-factory-v2',
   };
 
   if (!payload.name || !payload.company || !payload.contact || !payload.challenge) {
@@ -509,5 +524,4 @@ consultForm.addEventListener('submit', async (e) => {
   }
 });
 
-// Initial render
 applyLanguage('fa');
