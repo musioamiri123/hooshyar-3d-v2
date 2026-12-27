@@ -22,7 +22,7 @@
     <meta property="og:title" content="هوش‌یار سازمانی | کارهای تکراری را به هوش مصنوعی بسپارید" />
     <meta
       property="og:description"
-      content="از پاسخ‌گویی به مشتریان و مدیریت سفارش‌ها در تلگرام تا خودکارسازی کسب‌وکار، دستیار صوتی هوش‌آوا و آموزش عملی تیم‌ها."
+      content="دستیار هوشمند تلگرام، خودکارسازی کسب‌وکار، دستیار صوتی سه‌بعدی هوش‌آوا و استودیو و آموزش هوش مصنوعی."
     />
     <meta property="og:url" content="https://musioamiri123.github.io/hooshyar-b2b-landing/" />
     <meta property="og:image" content="https://musioamiri123.github.io/hooshyar-b2b-landing/assets/scenes/og-tower.jpg" />
@@ -149,20 +149,15 @@
       role="img"
     ></canvas>
 
-    <!-- High-Resolution Static Backdrop Fallback (shown automatically if WebGL is unavailable) -->
+    <!-- Static High-Res Backdrop Fallback (shown automatically if WebGL is unavailable) -->
     <div class="fallback-stage" id="fallback-stage" aria-hidden="true">
-      <img
-        id="fallback-img"
-        src="./assets/scenes/fl00-hq.webp"
-        alt=""
-        decoding="async"
-      />
+      <img id="fallback-img" src="./assets/scenes/fl00-hq.webp" alt="" decoding="async" />
     </div>
 
-    <!-- Directional Dark Editorial Contrast Scrim -->
+    <!-- Whisper-Soft Directional Contrast Scrim (leaves 3D scene open and luminous) -->
     <div class="editorial-scrim" aria-hidden="true"></div>
 
-    <!-- Executive Navigation Header -->
+    <!-- Minimal Executive Header -->
     <header class="site-header" id="site-header">
       <div class="header-inner">
         <a href="#floor-0" class="brand-mark" data-floor-jump="0" aria-label="هوش‌یار سازمانی — خانه">
@@ -193,39 +188,10 @@
             </button>
 
             <div class="solutions-popover" id="solutions-menu" hidden>
-              <div class="solutions-popover-list" id="solutions-menu-list">
-                <button type="button" class="popover-item" data-floor-jump="1">
-                  <span class="mono-num">01</span>
-                  <span class="popover-item-copy">
-                    <strong>دستیار هوشمند تلگرام</strong>
-                    <small>پاسخ به مشتری، ثبت سفارش و گزارش مدیریتی</small>
-                  </span>
-                </button>
-                <button type="button" class="popover-item" data-floor-jump="2">
-                  <span class="mono-num">02</span>
-                  <span class="popover-item-copy">
-                    <strong>خودکارسازی کسب‌وکار</strong>
-                    <small>کارهای تکراری، پیگیری سفارش و گزارش‌ها</small>
-                  </span>
-                </button>
-                <button type="button" class="popover-item" data-floor-jump="3">
-                  <span class="mono-num">03</span>
-                  <span class="popover-item-copy">
-                    <strong>هوش‌آوا</strong>
-                    <small>دستیار صوتی سه‌بعدی زنده روی وب‌سایت</small>
-                  </span>
-                </button>
-                <button type="button" class="popover-item" data-floor-jump="4">
-                  <span class="mono-num">04</span>
-                  <span class="popover-item-copy">
-                    <strong>استودیو و آموزش هوش مصنوعی</strong>
-                    <small>ویدیوهای تبلیغاتی و آموزش عملی تیم</small>
-                  </span>
-                </button>
-              </div>
+              <div class="solutions-popover-list" id="solutions-menu-list"></div>
               <div class="solutions-popover-foot">
                 <a href="./live-demo.html" data-i18n="nav.liveShortcut">تست زنده هوش‌آوا</a>
-                <a href="./service.html?id=automation" data-i18n="nav.allServices">صفحه تفصیلی خدمات</a>
+                <a href="./service.html?id=automation" data-i18n="nav.allServices">صفحه کامل خدمات</a>
               </div>
             </div>
           </div>
@@ -302,7 +268,7 @@
           </div>
 
           <div class="mobile-drawer-section">
-            <span class="drawer-kicker" data-i18n="mobileMenu.floors">دسترسی سریع به طبقات خدمات</span>
+            <span class="drawer-kicker" data-i18n="mobileMenu.floors">ورود سریع به طبقات</span>
             <div class="mobile-floor-jumps" id="mobile-floor-jumps"></div>
           </div>
 
@@ -317,7 +283,7 @@
               class="btn-secondary btn-full"
               data-i18n="mobileMenu.telegram"
             >
-              گفت‌وگو با ربات تلگرام @hoshyar_helpbot
+              ربات تلگرام @hoshyar_helpbot
             </a>
           </div>
         </div>
@@ -332,24 +298,81 @@
       <div class="rail-stops" id="rail-buttons"></div>
     </nav>
 
-    <!-- 6 Full-Viewport Architectural Stops (Readable Semantic HTML for SEO & Crawlers) -->
+    <!-- Draggable Futuristic Hovering Guide Robot with Dynamic Holographic Placards -->
+    <aside class="guide-bot is-placard-open" id="guide-bot" data-placard-side="right" data-placard-valign="middle" aria-label="ربات راهنمای هوش‌آوا">
+      <button type="button" class="guide-bot-handle" id="guide-bot-handle" aria-label="ربات راهنما (بکشید یا لمس کنید)">
+        <svg class="guide-bot-svg" viewBox="0 0 88 100" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="droidBody" x1="20" y1="16" x2="68" y2="82" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#22324A" />
+              <stop offset="55%" stop-color="#111B2B" />
+              <stop offset="100%" stop-color="#090F1A" />
+            </linearGradient>
+            <linearGradient id="droidRim" x1="18" y1="18" x2="70" y2="62" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stop-color="#55DAC5" stop-opacity="0.75" />
+              <stop offset="100%" stop-color="#94A3B8" stop-opacity="0.25" />
+            </linearGradient>
+            <radialGradient id="droidThruster" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="#55DAC5" stop-opacity="0.85" />
+              <stop offset="100%" stop-color="#55DAC5" stop-opacity="0" />
+            </radialGradient>
+          </defs>
+          <!-- Antenna & beacon -->
+          <line x1="44" y1="11" x2="44" y2="21" stroke="#55DAC5" stroke-width="2" stroke-linecap="round" />
+          <circle cx="44" cy="9" r="3.4" fill="#55DAC5" />
+          <circle cx="44" cy="9" r="1.4" fill="#F3F6FA" />
+          <!-- Side audio stabilizers -->
+          <rect x="13" y="34" width="5.5" height="14" rx="2.75" fill="#162337" stroke="#55DAC5" stroke-opacity="0.55" stroke-width="1.2" />
+          <rect x="69.5" y="34" width="5.5" height="14" rx="2.75" fill="#162337" stroke="#55DAC5" stroke-opacity="0.55" stroke-width="1.2" />
+          <!-- Sculpted Matte-Graphite Head -->
+          <rect x="18" y="20" width="52" height="39" rx="19" fill="url(#droidBody)" stroke="url(#droidRim)" stroke-width="1.6" />
+          <path d="M29 25.5C35 23.5 53 23.5 59 25.5" stroke="#F3F6FA" stroke-opacity="0.22" stroke-width="2" stroke-linecap="round" />
+          <!-- Obsidian Visor & Expressive Eyes -->
+          <rect x="25" y="29.5" width="38" height="21" rx="10.5" fill="#060B13" stroke="#55DAC5" stroke-opacity="0.25" stroke-width="1" />
+          <ellipse class="droid-eye" cx="35.5" cy="39.5" rx="3.4" ry="4" fill="#55DAC5" />
+          <ellipse class="droid-eye" cx="52.5" cy="39.5" rx="3.4" ry="4" fill="#55DAC5" />
+          <circle cx="34.5" cy="38.2" r="1.1" fill="#F3F6FA" />
+          <circle cx="51.5" cy="38.2" r="1.1" fill="#F3F6FA" />
+          <path d="M39.5 45.6C41.8 47.4 46.2 47.4 48.5 45.6" stroke="#55DAC5" stroke-opacity="0.85" stroke-width="1.6" stroke-linecap="round" />
+          <!-- Sleek Hovering Torso -->
+          <path d="M31 62.5C31 60.6 32.6 59 34.5 59H53.5C55.4 59 57 60.6 57 62.5L54.4 76.5C53.8 79.8 50.9 82 47.5 82H40.5C37.1 82 34.2 79.8 33.6 76.5L31 62.5Z" fill="url(#droidBody)" stroke="url(#droidRim)" stroke-width="1.5" />
+          <circle cx="44" cy="70.5" r="4.2" fill="#55DAC5" fill-opacity="0.22" stroke="#55DAC5" stroke-width="1.3" />
+          <circle cx="44" cy="70.5" r="1.6" fill="#55DAC5" />
+          <!-- Articulated Little Placard Arms -->
+          <path d="M24 65C20 67.5 20 72.5 24 74.5" stroke="#55DAC5" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" />
+          <path d="M64 65C69 62 71 58 72 54.5" stroke="#55DAC5" stroke-opacity="0.7" stroke-width="2.4" stroke-linecap="round" />
+          <!-- Magnetic Hover Glow -->
+          <ellipse class="droid-hover-glow" cx="44" cy="91" rx="16" ry="4" fill="url(#droidThruster)" />
+        </svg>
+      </button>
+
+      <div class="guide-bot-placard" id="guide-bot-placard" role="button" tabindex="0">
+        <div class="placard-head">
+          <span class="placard-tag" id="guide-bot-tag">راهنمای برج</span>
+          <button type="button" class="placard-close" id="guide-bot-close" aria-label="بستن پلاکارد">×</button>
+        </div>
+        <p class="placard-text" id="guide-bot-text">اسکرول کن، بیا به عمق کارخانه ما ↓</p>
+      </div>
+    </aside>
+
+    <!-- 6 Architectural Stages (Minimal Slogan Entrance + Interactive Visual Cover Cards) -->
     <main class="tower-track" id="tower-track">
-      <!-- FLOOR 00: Executive Hero -->
+      <!-- FLOOR 00: Iconic Minimalist Architectural Entrance -->
       <section class="floor-stage stage-hero" id="floor-0" data-floor="0">
-        <div class="stage-container">
-          <div class="editorial-panel hero-panel">
+        <div class="hero-layout">
+          <div class="hero-copy-block">
             <div class="floor-kicker">
               <span class="mono-num">00</span>
               <span class="kicker-rule" aria-hidden="true"></span>
-              <span data-i18n="hero.kicker">هوش‌یار سازمانی · راهکارهای سازمانی هوش مصنوعی</span>
+              <span data-i18n="hero.kicker">هوش‌یار سازمانی</span>
             </div>
 
             <h1 class="hero-title" id="hero-title">
-              کارهای تکراری را به هوش مصنوعی بسپارید.
+              کارهای تکراری را<br />به هوش مصنوعی بسپارید.
             </h1>
 
-            <p class="hero-lead" data-i18n="hero.lead">
-              از پاسخ‌گویی به مشتریان و مدیریت سفارش‌ها تا تولید محتوا و آموزش تیم؛ راهکارهای هوش مصنوعی متناسب با کسب‌وکار شما.
+            <p class="hero-slogan" data-i18n="hero.slogan">
+              کم‌هزینه‌تر. سریع‌تر. ۲۴ ساعته هوشمند.
             </p>
 
             <div class="action-row hero-actions">
@@ -360,164 +383,67 @@
                 تست زنده هوش‌آوا
               </a>
             </div>
-
-            <!-- Direct 1-Click Floor Directory (No Forced Scrolling) -->
-            <div class="hero-directory" id="hero-directory" aria-label="فهرست سریع خدمات">
-              <button type="button" class="dir-chip" data-floor-jump="1">
-                <span class="mono-num">01</span>
-                <span>دستیار هوشمند تلگرام</span>
-              </button>
-              <button type="button" class="dir-chip" data-floor-jump="2">
-                <span class="mono-num">02</span>
-                <span>خودکارسازی کسب‌وکار</span>
-              </button>
-              <button type="button" class="dir-chip" data-floor-jump="3">
-                <span class="mono-num">03</span>
-                <span>هوش‌آوا</span>
-              </button>
-              <button type="button" class="dir-chip" data-floor-jump="4">
-                <span class="mono-num">04</span>
-                <span>استودیو و آموزش</span>
-              </button>
-            </div>
           </div>
-        </div>
 
-        <button type="button" class="scroll-cue" id="scroll-hint" data-floor-jump="1">
-          <span data-i18n="hero.scrollCue">ورود به طبقات خدمات</span>
-          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <line x1="12" y1="5" x2="12" y2="19" />
-            <polyline points="19 12 12 19 5 12" />
-          </svg>
-        </button>
+          <!-- Visual Cover Dock: Instant 1-Tap Visual Preview of All 4 Factory Floors -->
+          <div class="hero-cover-dock" id="hero-cover-dock" aria-label="کاورهای سریع بخش‌ها"></div>
+        </div>
       </section>
 
-      <!-- FLOOR 01: Intelligent Telegram Assistant -->
+      <!-- FLOOR 01: Intelligent Telegram Assistant (Visual Cover Card) -->
       <section class="floor-stage" id="floor-1" data-floor="1">
         <div class="stage-container">
-          <article class="editorial-panel floor-panel" data-station-card="1">
-            <div class="floor-kicker">
-              <span class="mono-num">01</span>
-              <span class="kicker-rule" aria-hidden="true"></span>
-              <span>طبقه ۰۱</span>
-            </div>
-            <h2 class="floor-title">دستیار هوشمند تلگرام</h2>
-            <p class="floor-summary">پاسخ به مشتری، ثبت سفارش و گزارش برای مدیر؛ همه در تلگرام.</p>
-            <p class="floor-price-tag">شروع از ۱۸ میلیون تومان</p>
-            <ul class="floor-benefits">
-              <li>پاسخ‌گویی ۲۴ ساعته صوتی و متنی به پرسش‌های مشتریان</li>
-              <li>ثبت خودکار سفارش و سرنخ همراه با پنل مدیریتی در تلگرام</li>
-              <li>امکان اتصال مینی‌اپلیکیشن اختصاصی برای نمایش خدمات</li>
-            </ul>
-            <div class="action-row floor-actions">
-              <button type="button" class="btn-primary" data-open-consult="1">درخواست مشاوره</button>
-              <a href="./service.html?id=ai-management" class="text-link">جزئیات خدمت</a>
-            </div>
+          <article class="cover-portal-slot" data-station-card="1">
+            <h2>دستیار هوشمند تلگرام</h2>
+            <p>پاسخ، سفارش و گزارش در تلگرام. شروع از ۱۸ میلیون تومان.</p>
           </article>
         </div>
       </section>
 
-      <!-- FLOOR 02: Business Automation -->
+      <!-- FLOOR 02: Business Automation (Visual Cover Card) -->
       <section class="floor-stage" id="floor-2" data-floor="2">
         <div class="stage-container">
-          <article class="editorial-panel floor-panel" data-station-card="2">
-            <div class="floor-kicker">
-              <span class="mono-num">02</span>
-              <span class="kicker-rule" aria-hidden="true"></span>
-              <span>طبقه ۰۲</span>
-            </div>
-            <h2 class="floor-title">خودکارسازی کسب‌وکار</h2>
-            <p class="floor-summary">کارهای تکراری، پیگیری سفارش‌ها و گزارش‌ها را خودکار کنید.</p>
-            <ul class="floor-benefits">
-              <li>اتصال فروش، انبار و پیگیری مشتریان بدون ثبت دستی تکراری</li>
-              <li>ارسال منظم گزارش‌های خلاصه مدیریتی بدون اکسل‌کاری</li>
-              <li>طراحی جریان کار روی ابزارهای فعلی بدون اختلال در کار تیم</li>
-            </ul>
-            <div class="action-row floor-actions">
-              <button type="button" class="btn-primary" data-open-consult="2">بررسی فرآیندهای کسب‌وکار</button>
-              <a href="./service.html?id=automation" class="text-link">جزئیات خدمت</a>
-            </div>
+          <article class="cover-portal-slot" data-station-card="2">
+            <h2>خودکارسازی کسب‌وکار</h2>
+            <p>کارهای تکراری، خودکار و بی‌خطا.</p>
           </article>
         </div>
       </section>
 
-      <!-- FLOOR 03: HooshAva 3D Voice Assistant -->
+      <!-- FLOOR 03: HooshAva 3D Voice Assistant (Visual Cover Card) -->
       <section class="floor-stage" id="floor-3" data-floor="3">
         <div class="stage-container">
-          <article class="editorial-panel floor-panel" data-station-card="3">
-            <div class="floor-kicker">
-              <span class="mono-num">03</span>
-              <span class="kicker-rule" aria-hidden="true"></span>
-              <span>طبقه ۰۳</span>
-            </div>
-            <h2 class="floor-title">هوش‌آوا</h2>
-            <p class="floor-summary">دستیار صوتی سه‌بعدی که با مشتریان سایت شما گفت‌وگو می‌کند.</p>
-            <ul class="floor-benefits">
-              <li>مکالمه صوتی زنده به زبان فارسی و انگلیسی مستقیم در مرورگر</li>
-              <li>پاسخ به پرسش‌های اولیه و هدایت مشتری به تلگرام یا فرم</li>
-              <li>شخصی‌سازی کامل با لحن برند و اطلاعات محصولات شما</li>
-            </ul>
-            <div class="action-row floor-actions">
-              <a href="./live-demo.html" class="btn-primary">تست زنده هوش‌آوا</a>
-              <button type="button" class="text-link" data-open-consult="3">درخواست نسخه اختصاصی</button>
-            </div>
+          <article class="cover-portal-slot" data-station-card="3">
+            <h2>هوش‌آوا</h2>
+            <p>صدای سه‌بعدی و زنده وب‌سایت شما.</p>
           </article>
         </div>
       </section>
 
-      <!-- FLOOR 04: AI Creative Studio & Training -->
+      <!-- FLOOR 04: AI Creative Studio & Training (Visual Cover Card) -->
       <section class="floor-stage" id="floor-4" data-floor="4">
         <div class="stage-container">
-          <article class="editorial-panel floor-panel" data-station-card="4">
-            <div class="floor-kicker">
-              <span class="mono-num">04</span>
-              <span class="kicker-rule" aria-hidden="true"></span>
-              <span>طبقه ۰۴</span>
-            </div>
-            <h2 class="floor-title">استودیو و آموزش هوش مصنوعی</h2>
-            <p class="floor-summary">تولید ویدیوهای تبلیغاتی و آموزش عملی هوش مصنوعی به تیم شما.</p>
-            <ul class="floor-benefits">
-              <li>تولید ویدیوهای تبلیغاتی، معرفی محصول و محتوای منظم برای شبکه‌ها</li>
-              <li>کارگاه‌های عملی و پروژه‌محور هوش مصنوعی ویژه مدیران و کارمندان</li>
-              <li>تدوین دستورالعمل کاربردی برای استفاده روزمره تیم از ابزارهای AI</li>
-            </ul>
-            <div class="action-row floor-actions">
-              <button type="button" class="btn-primary" data-open-consult="4">درخواست مشاوره</button>
-              <a href="./service.html?id=content-studio" class="text-link">جزئیات خدمت</a>
-            </div>
+          <article class="cover-portal-slot" data-station-card="4">
+            <h2>استودیو و آموزش هوش مصنوعی</h2>
+            <p>ویدیوی حرفه‌ای. تیم مسلط به هوش مصنوعی.</p>
           </article>
         </div>
       </section>
 
-      <!-- FLOOR 05: Executive Consultation & Closing Footer -->
+      <!-- FLOOR 05: Minimal Executive Closing Stage -->
       <section class="floor-stage stage-closing" id="floor-5" data-floor="5">
         <div class="stage-container stage-center">
-          <div class="editorial-panel closing-panel">
+          <div class="closing-panel">
             <div class="floor-kicker">
               <span class="mono-num">05</span>
               <span class="kicker-rule" aria-hidden="true"></span>
-              <span data-i18n="floor5.kicker">طبقه ۰۵ · شروع همکاری</span>
+              <span data-i18n="floor5.kicker">شروع همکاری</span>
             </div>
 
             <h2 class="closing-title" data-i18n="floor5.title">از کجا شروع کنیم؟</h2>
-            <p class="closing-lead" data-i18n="floor5.lead">
-              در یک جلسه رایگان بررسی می‌کنیم کدام بخش کسب‌وکارتان به اتوماسیون نیاز دارد.
+            <p class="closing-slogan" data-i18n="floor5.slogan">
+              مشاوره رایگان؛ نقشه راه هوشمند شما.
             </p>
-
-            <div class="proof-strip" id="closing-proof-strip">
-              <div class="proof-cell">
-                <strong data-i18n="floor5.p1Title">دستیار واقعی تلگرام</strong>
-                <span data-i18n="floor5.p1Desc">قبل از همکاری، ربات فعال @hoshyar_helpbot را امتحان کنید.</span>
-              </div>
-              <div class="proof-cell">
-                <strong data-i18n="floor5.p2Title">شروع شفاف خدمات</strong>
-                <span data-i18n="floor5.p2Desc">راه‌اندازی دستیار و پنل مدیریتی تلگرام از ۱۸ میلیون تومان.</span>
-              </div>
-              <div class="proof-cell">
-                <strong data-i18n="floor5.p3Title">تست زنده هوش‌آوا</strong>
-                <span data-i18n="floor5.p3Desc">دستیار صوتی سه‌بعدی را همین الان در مرورگر تجربه کنید.</span>
-              </div>
-            </div>
 
             <div class="action-row closing-actions">
               <button type="button" class="btn-primary" id="portal-consult-btn" data-i18n="floor5.cta">
@@ -530,7 +456,7 @@
                 class="btn-secondary"
                 data-i18n="floor5.tgCta"
               >
-                آزمایش ربات <span dir="ltr">@hoshyar_helpbot</span>
+                ربات تلگرام @hoshyar_helpbot
               </a>
             </div>
 
@@ -558,30 +484,34 @@
       </section>
     </main>
 
-    <!-- Service Walkthrough / Short Video Demo Slot Modal (20–45s, No Autoplay Sound) -->
-    <div class="modal-backdrop" id="media-modal" hidden>
-      <div class="modal-card modal-media" role="dialog" aria-modal="true" aria-labelledby="media-modal-title">
+    <!-- Rich Interactive Section Detail Sheet (Opens when tapping ANY Floor Cover Card!) -->
+    <div class="modal-backdrop" id="detail-modal" hidden>
+      <div class="modal-card modal-detail" role="dialog" aria-modal="true" aria-labelledby="detail-title">
         <div class="modal-head">
           <div class="modal-kicker">
-            <span class="mono-num" id="media-modal-floor">01</span>
-            <span id="media-modal-duration" class="mono-num">0:35</span>
+            <span class="mono-num" id="detail-num">01</span>
+            <span id="detail-floor-label">طبقه ۰۱</span>
           </div>
-          <button type="button" class="modal-close" id="media-modal-close" aria-label="بستن">✕</button>
+          <button type="button" class="modal-close" id="detail-close" aria-label="بستن">✕</button>
         </div>
 
-        <h3 id="media-modal-title"></h3>
-        <p class="modal-sub" id="media-modal-desc"></p>
+        <div class="detail-media-stage" id="detail-media-stage"></div>
 
-        <div class="media-stage" id="media-stage"></div>
+        <div class="detail-body">
+          <div class="detail-title-row">
+            <h3 id="detail-title"></h3>
+            <span class="detail-price-chip" id="detail-price" hidden></span>
+          </div>
+          <p class="modal-sub" id="detail-summary"></p>
 
-        <div class="media-proof-box" id="media-proof-box">
-          <span class="proof-tag" id="media-proof-tag"></span>
-          <p id="media-proof-text"></p>
-        </div>
+          <ul class="detail-benefits" id="detail-benefits"></ul>
 
-        <div class="action-row modal-media-actions">
-          <a href="./live-demo.html" class="btn-primary" id="media-primary-link"></a>
-          <button type="button" class="btn-secondary" id="media-consult-btn"></button>
+          <div class="detail-proof" id="detail-proof">
+            <span class="proof-tag" id="detail-proof-tag"></span>
+            <p id="detail-proof-text"></p>
+          </div>
+
+          <div class="action-row detail-actions" id="detail-actions"></div>
         </div>
       </div>
     </div>
@@ -628,7 +558,7 @@
           </div>
           <div class="f-group">
             <label for="f-challenge" data-i18n="modal.challenge">کدام بخش کسب‌وکارتان اولویت دارد؟</label>
-            <textarea id="f-challenge" rows="3" required placeholder="مثلاً: راه‌اندازی دستیار هوشمند تلگرام برای پاسخ به مشتریان و ثبت سفارش..."></textarea>
+            <textarea id="f-challenge" rows="3" required placeholder="مثلاً: راه‌اندازی دستیار هوشمند تلگرام..."></textarea>
           </div>
           <button type="submit" class="btn-primary btn-full" id="f-submit" data-i18n="modal.submit">
             ارسال درخواست مشاوره رایگان
