@@ -6,7 +6,7 @@
  *   so it guides visitors cleanly without obstructing content.
  */
 
-const POS_STORAGE_KEY = 'hooshyar_tower_bot_pos_v1';
+const POS_STORAGE_KEY = 'hooshyar_tower_bot_pos_v2';
 const DRAG_THRESHOLD_PX = 6;
 
 export const BOT_DECKS = {
@@ -164,14 +164,15 @@ export function createTowerGuideBot(callbacks = {}) {
   function getDefaultRestingPos() {
     const b = getBounds();
     if (isDesktop()) {
-      // Float gracefully inside the open 3D architectural vista (opposite the text/cover card, clear of elevator rail)
-      const x = isRtl() ? Math.round(b.vw * 0.24) : Math.round(b.vw * 0.68);
-      const y = Math.round(b.vh * 0.34);
+      // Park cleanly in the lower outer corner opposite the elevator rail
+      // so the NEXORA split display, lavender hero stage, and cover grid remain unobstructed.
+      const x = isRtl() ? b.maxX - 8 : b.minX + 8;
+      const y = b.maxY - 6;
       return clampPosition(x, y);
     }
-    // On mobile, sit cleanly in the upper 3D penthouse vista (just under the header) so it NEVER covers bottom CTA cards!
+    // On mobile, dock neatly in the bottom outer corner so hero typography and 3D centerpiece stay 100% clear.
     const x = isRtl() ? b.minX + 4 : b.maxX - 4;
-    const y = Math.max(b.minY + 6, Math.round(b.vh * 0.13));
+    const y = b.maxY - 4;
     return clampPosition(x, y);
   }
 
@@ -530,12 +531,12 @@ export function createTowerGuideBot(callbacks = {}) {
       floor = nextFloor;
       tipIndex = 0;
 
-      // Gently cruise vertically along the 3D vista when not manually placed by user
+      // Gently shift vertically along the lower outer corner when not manually dragged
       if (!hasCustomPosition && isDesktop()) {
         const b = getBounds();
-        const x = isRtl() ? Math.round(b.vw * 0.24) : Math.round(b.vw * 0.68);
-        const yBand = 0.28 + (floor / 5) * 0.34;
-        const p = clampPosition(x, Math.round(b.vh * yBand));
+        const x = isRtl() ? b.maxX - 8 : b.minX + 8;
+        const subtleLift = Math.round((floor % 2) * 14);
+        const p = clampPosition(x, b.maxY - 6 - subtleLift);
         targetX = p.x;
         targetY = p.y;
       }
